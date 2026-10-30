@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 (Project Summary)
 - **프로젝트명:** Dr. Brooks Services Hub
-- **목적:** Dr. Brooks Kim이 개발한 13개 웹 애플리케이션 및 서비스를 모던하고 인터랙티브한 UI(타임라인 뷰 및 그리드 뷰)로 제공하는 포털
+- **목적:** Dr. Brooks Kim이 개발한 14개 웹 애플리케이션, 서비스 및 창작 작품을 모던하고 인터랙티브한 UI(타임라인 뷰 및 그리드 뷰)로 제공하는 포털
 - **호스팅 및 인프라:**
   - **GitHub 저장소:** [`https://github.com/drbrookskim/drbrooksservices.git`](https://github.com/drbrookskim/drbrooksservices.git)
   - **Cloudflare Pages:** [https://drbrooks.pages.dev/](https://drbrooks.pages.dev/)
@@ -14,11 +14,12 @@
 
 ---
 
-## 2. 13개 서비스 목록 (최신 역순 정렬: #13 → #01)
+## 2. 14개 서비스 및 작품 목록 (최신 역순 정렬: #14 → #01)
 
 | 순번 | ID | 서비스명 | 카테고리 | 주요 기술 스택 | 배포 URL |
 |:---:|:---:|:---|:---|:---|:---|
-| 1 | **#13** | **EpochWave** | 역사 & 시장 파동 | Cloudflare Pages/Workers, Time Circuits, Canvas Chart | [`epochwave.pages.dev`](https://epochwave.pages.dev/) |
+| 1 | **#14** | **토큰사회** | 웹소설 & SF | Munpia Library, Web Novel Platform, Serialized Fiction | [`library.munpia.com/drbrooks/novel/detail?novelId=618110`](https://library.munpia.com/drbrooks/novel/detail?novelId=618110) |
+| 2 | **#13** | **EpochWave** | 역사 & 시장 파동 | Cloudflare Pages/Workers, Time Circuits, Canvas Chart | [`epochwave.pages.dev`](https://epochwave.pages.dev/) |
 | 2 | **#12** | **Dr. Brooks Money & Knowledge Report** | 산업 리포트 아카이브 | Cloudflare Pages, GitHub API, HTML Signal Viewer | [`drbrooks-moneyreport.pages.dev`](https://drbrooks-moneyreport.pages.dev/) |
 | 3 | **#11** | **NOSTOS: Buy the Dip** | 전략 시뮬레이션 | Chart.js, Chart.js Zoom, FontAwesome 6 | [`drbrookskim.github.io/buythedip`](https://drbrookskim.github.io/buythedip/) |
 | 4 | **#10** | **Chart Deep Dive** | 차트 기술적 분석 | Next.js 14, Turbopack, Canvas Chart | [`chartdeepdive.vercel.app`](https://chartdeepdive.vercel.app/) |
@@ -54,6 +55,22 @@
 ---
 
 ## 4. 작업 세션 히스토리 (Work Log)
+
+### [2026-10-30] 14번째 작품 《토큰사회》 문피아 연재작 신규 등록 및 Novels 섹션 추가
+- **토큰사회 (#14) 신규 작품 등록:**
+  - URL: `https://library.munpia.com/drbrooks/novel/detail?novelId=618110` (문피아 공식 서재 연재작)
+  - 작품 정보: 닥터브룩스 작가의 하이퍼 리얼리스틱 SF 웹소설 《토큰사회》 (“질문에 돈이 드는 세상에서, 가장 비싼 질문은 진실이다.”).
+  - 테마 컬러 `#0284c7` (딥 사이버 네온 블루 그라데이션) 및 아이콘 `fa-solid fa-book-open` 배정.
+  - `services.json`, `app.js`(`DEFAULT_SERVICES` 임베디드 폴백 포함), `_workspace/01_curated_services.json`, `_workspace/02_qa_verification_report.md`에 Release #14 전방위 동기화.
+- **Novels 전용 섹션(카테고리 탭) 및 필터링 시스템 구축:**
+  - `index.html`의 상단 필터 바에 `<button class="filter-tab" data-category="novels"><i class="fa-solid fa-book-open"></i> 웹소설 / Novels</button>` 추가.
+  - 전체 카운트 13 → 14개 갱신 및 캐시 버스팅 파라미터(`v=20261030_01`) 적용.
+  - `app.js`의 `getFilteredServices()`에 `novels` 카테고리 필터링 브랜치 추가.
+- **About 페이지 및 3D 우주 궤도 동기화:**
+  - `about.html`의 3D 행성 궤도 캔버스에 14번째 행성(`cyber_novel`) 노드 추가 및 HUD 툴팁 실시간 연동.
+  - 에볼루션 단계 STAGE 03 및 전체 노드 지표(14 + ∞) 갱신.
+- **문서 및 아키텍처 사양 동기화:**
+  - `README.md`, `CLAUDE.md`, `memory.md`, `drbrooks-services-architecture.json` 14개 서비스/작품 체계로 업데이트.
 
 ### [2026-09-17] Dr. Brooks Money & Knowledge Report (#12) 타이틀 변경 반영 및 포털 동기화
 - **서비스 타이틀 갱신:**

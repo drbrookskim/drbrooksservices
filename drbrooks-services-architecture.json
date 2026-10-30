@@ -27,7 +27,7 @@
           "qa_pipeline",
           "live_ecosystem"
         ],
-        "note": "Curated and validated services catalog dispatches direct entry points to 13 distributed cloud web apps."
+        "note": "Curated and validated services catalog dispatches direct entry points to 14 distributed cloud web apps & serialized works."
       }
     ]
   },
@@ -216,7 +216,7 @@
       "id": "engine-to-catalog",
       "from": "view_engine",
       "to": "services_catalog",
-      "label": "Fetch 13 Apps",
+      "label": "Fetch 14 Apps",
       "fromSide": "right",
       "toSide": "left"
     },
@@ -253,8 +253,8 @@
       "dot": "emerald",
       "title": "Catalog & QA Governance",
       "items": [
-        "Structured services.json catalog tracking release history (#01 to #13)",
-        "Category classification: Finance, AI/NLP, Knowledge, Productivity",
+        "Structured services.json catalog tracking release history (#01 to #14)",
+        "Category classification: Finance, AI/NLP, Knowledge, Productivity, Novels",
         "Automated QA verification scripts ensuring link health and metadata integrity"
       ]
     },
