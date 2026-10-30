@@ -9,33 +9,6 @@
   // --- 1. Built-in Fallback Data (Guarantees Instant Load via file:// or http://) ---
   const DEFAULT_SERVICES = [
     {
-      "id": 14,
-      "slug": "tokensociety",
-      "title": "토큰사회",
-      "titleEn": "Token Society",
-      "tagline": "“질문에 돈이 드는 세상에서, 가장 비싼 질문은 진실이다.”",
-      "taglineEn": "“In a world where questions cost money, the most expensive question is the truth.”",
-      "description": "“질문에 돈이 드는 세상에서, 가장 비싼 질문은 진실이다.” AI 기술과 토큰 비용이 계층을 가르는 사회에서, 주인공이 끝까지 토큰을 계산하며 잔고 전부를 태워 비로소 토큰으로 환산될 수 없는 가치가 무엇인지를 증명하는 하이퍼 리얼리스틱 SF 웹소설입니다.",
-      "url": "https://library.munpia.com/drbrooks/novel/detail?novelId=618110",
-      "domain": "library.munpia.com",
-      "category": "novels",
-      "categoryLabel": "웹소설 & SF",
-      "categoryEn": "Web Novel & SF",
-      "tags": ["Web Novel", "SF", "Token Society", "Munpia", "AI Fiction"],
-      "techStack": ["Munpia Library", "Web Novel Platform", "Hyper-Realistic SF", "Serialized Fiction"],
-      "highlights": [
-        "문피아 공식 연재 웹소설 (작가: 닥터브룩스)",
-        "AI 토큰 비용과 정보 격차를 정밀하게 파고드는 하이퍼 리얼리스틱 SF",
-        "“질문에 돈이 드는 세상에서, 가장 비싼 질문은 진실이다.”"
-      ],
-      "themeColor": "#0284c7",
-      "gradient": "linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0f172a 100%)",
-      "icon": "fa-solid fa-book-open",
-      "badge": "Release #14",
-      "order": 14,
-      "year": "2026"
-    },
-    {
       "id": 13,
       "slug": "epochwave",
       "title": "EpochWave",
@@ -471,7 +444,7 @@
   // --- 6. Data Loading ---
   async function loadServicesData() {
     try {
-      const response = await fetch('services.json?v=20261030_01');
+      const response = await fetch('services.json?v=20260917_01');
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
@@ -482,7 +455,7 @@
       console.log('Using embedded service catalog fallback.');
     }
     
-    // Ensure Descending Reverse Order (#14 -> #01)
+    // Ensure Descending Reverse Order (#13 -> #01)
     allServices.sort((a, b) => b.order - a.order);
   }
 
@@ -606,8 +579,6 @@
           if (!['knowledge'].includes(service.category) && service.id !== 13) return false;
         } else if (currentCategory === 'lifestyle') {
           if (!['lifestyle'].includes(service.category)) return false;
-        } else if (currentCategory === 'novels') {
-          if (!['novels', 'novel'].includes(service.category) && service.id !== 14) return false;
         } else {
           if (service.category !== currentCategory) return false;
         }
