@@ -9,8 +9,8 @@
 - **목적:** Dr. Brooks Kim이 개발한 13개 웹 애플리케이션 및 서비스를 모던하고 인터랙티브한 UI(타임라인 뷰 및 그리드 뷰)로 제공하는 포털
 - **호스팅 및 인프라:**
   - **GitHub 저장소:** [`https://github.com/drbrookskim/drbrooksservices.git`](https://github.com/drbrookskim/drbrooksservices.git)
-  - **Cloudflare Pages:** [https://drbrooks.pages.dev/](https://drbrooks.pages.dev/)
-  - **직접 배포 CLI:** `npx wrangler pages deploy . --project-name=drbrooks`
+  - **GitHub Pages (실제 운영):** [https://drbrookskim.github.io/drbrooksservices/](https://drbrookskim.github.io/drbrooksservices/)
+  - **참고:** [https://drbrooks.pages.dev/](https://drbrooks.pages.dev/)는 Dr. Brooks 개인 포털 루트이므로 `wrangler pages deploy --project-name=drbrooks` 실행 시 덮어쓰지 않도록 주의
 
 ---
 
@@ -54,6 +54,17 @@
 ---
 
 ## 4. 작업 세션 히스토리 (Work Log)
+
+### [2026-12-25] drbrooks.pages.dev 에디토리얼 2컬럼 UX 레이아웃 적용 & GitHub Pages 반영
+- **UX 레이아웃 전면 개편 (`7e814ca`):**
+  - `https://drbrooks.pages.dev/`의 **Warm Paper (`#fafaf8`) / Carbon Dark (`#0c0c0e`) 에디토리얼 2컬럼 UX** 적용.
+  - 좌측 스티키 사이드바(아이덴티티, 2×2 핵심 지표 `13 / 7 / 2026 / ∞`, 카테고리 필터, 카운터, 리스트/그리드 토글) + 우측 인덱스 리스트(`13`→`01`) 및 2컬럼 플랫 그리드 구현.
+  - `index.html`, `style.css`, `app.js` 갱신 및 캐시 버스팅 `?v=20261225_01` 적용.
+  - 행/카드 본문 클릭 시 상세 모달 오픈, 모바일 바텀 시트 모달(`<=640px`), 초기 테마 플리커 방지 스크립트 및 `aria-label` 실시간 동기화 반영.
+- **배포 및 검증:**
+  - `https://drbrooks.pages.dev/` 루트 포털 덮어쓰기 방지를 위해 Cloudflare Pages(`drbrooks`) 직접 배포를 중단하고, 실제 운영 URL이 `https://drbrookskim.github.io/drbrooksservices/`임을 확인.
+  - GitHub `main` 푸시 후 라이브 사이트(`1440×900`)에서 HTTP `200`, 13개 역순 렌더링, 폰트·아이콘 로딩, 콘솔 에러 0건 확인.
+  - `CLAUDE.md`, `memory.md`에 운영 URL 및 디자인 스펙 최신화.
 
 ### [2026-09-17] Dr. Brooks Money & Knowledge Report (#12) 타이틀 변경 반영 및 포털 동기화
 - **서비스 타이틀 갱신:**
