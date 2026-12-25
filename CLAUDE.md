@@ -2,7 +2,7 @@
 
 ## 하네스: drbrooks-services-hub
 
-**목표:** Dr. Brooks Kim이 제작한 13개 웹 서비스를 최신 역순(13번~1번)으로 전시하는 고품질 인터랙티브 서비스 쇼케이스 포털 구축 및 운영
+**목표:** Dr. Brooks Kim이 제작한 14개 웹 서비스를 최신 역순(14번~1번)으로 전시하는 고품질 인터랙티브 서비스 쇼케이스 포털 구축 및 운영
 
 **트리거:** 서비스 추가/수정, 정렬/카테고리 변경, UI 테마/기능 업데이트 요청 시 `service-portal-orchestrator` 스킬을 사용하라. 단순 질문은 직접 응답 가능.
 
@@ -18,7 +18,7 @@
 - Typography: 영문 `Inter`, 한글 `Noto Sans KR`, 고정폭 `JetBrains Mono`
 - Theme: **Warm Paper / Carbon Dark 에디토리얼 2컬럼 UX** (라이트 모드: `#fafaf8` Warm Paper, 다크 모드: `#0c0c0e` Carbon Dark, 1px 헤어라인 디바이더, `#1d4ed8` / `#60a5fa` 포인트)
 - Layout: 비대칭 2컬럼(좌측 스티키 사이드바: 아이덴티티·2×2 지표·카테고리 필터·리스트/그리드 토글 / 우측 인덱스 리스트 및 2컬럼 플랫 그리드)
-- Order: 13번 EpochWave부터 1번 환율 NOW까지 역순(최신순 내림차순) 정렬
+- Order: 14번 CoBTS (BeanVoyage)부터 1번 환율 NOW까지 역순(최신순 내림차순) 정렬
 - Cache Busting: 자산 파일 변경 시 버전 쿼리스트링(`?v=...`) 유지
 
 **변경 이력:**
@@ -34,3 +34,4 @@
 | 2026-09-16 | 13번째 서비스 EpochWave 신규 연동 & 전방위 동기화 | `services.json`, `app.js`, `index.html`, `about.html`, `README.md`, `memory.md` | 사용자 요청: https://epochwave.pages.dev/ 추가 |
 | 2026-09-17 | #12 Dr. Brooks Money & Knowledge Report 타이틀 변경 반영 | `services.json`, `app.js`, `about.html`, `README.md`, `memory.md` | 사용자 요청: 타이틀 변경 업데이트 |
 | 2026-12-25 | `drbrooks.pages.dev` Warm Paper / Carbon Dark 에디토리얼 2컬럼 UX 레이아웃 적용 및 GitHub Pages 운영 URL 확정 | `index.html`, `style.css`, `app.js`, `CLAUDE.md`, `memory.md` | 사용자 요청: UX 레이아웃 이식 및 GitHub Pages 반영 (`7e814ca`) |
+| 2026-12-26 | `about.html` 1pane 에디토리얼 모노그래프 전면 개편 및 14번째 서비스 CoBTS (BeanVoyage) 신규 연동 | `services.json`, `app.js`, `index.html`, `about.html`, `README.md`, `memory.md` | 사용자 요청: `about.html` 개편 및 https://drbrookskim.github.io/beanvoyage/ 추가 |

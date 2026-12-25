@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 (Project Summary)
 - **프로젝트명:** Dr. Brooks Services Hub
-- **목적:** Dr. Brooks Kim이 개발한 13개 웹 애플리케이션 및 서비스를 모던하고 인터랙티브한 UI(타임라인 뷰 및 그리드 뷰)로 제공하는 포털
+- **목적:** Dr. Brooks Kim이 개발한 14개 웹 애플리케이션 및 서비스를 모던하고 인터랙티브한 UI(인덱스 리스트 뷰 및 그리드 뷰)로 제공하는 포털
 - **호스팅 및 인프라:**
   - **GitHub 저장소:** [`https://github.com/drbrookskim/drbrooksservices.git`](https://github.com/drbrookskim/drbrooksservices.git)
   - **GitHub Pages (실제 운영):** [https://drbrookskim.github.io/drbrooksservices/](https://drbrookskim.github.io/drbrooksservices/)
@@ -14,11 +14,12 @@
 
 ---
 
-## 2. 13개 서비스 목록 (최신 역순 정렬: #13 → #01)
+## 2. 14개 서비스 목록 (최신 역순 정렬: #14 → #01)
 
 | 순번 | ID | 서비스명 | 카테고리 | 주요 기술 스택 | 배포 URL |
 |:---:|:---:|:---|:---|:---|:---|
-| 1 | **#13** | **EpochWave** | 역사 & 시장 파동 | Cloudflare Pages/Workers, Time Circuits, Canvas Chart | [`epochwave.pages.dev`](https://epochwave.pages.dev/) |
+| 1 | **#14** | **CoBTS (BeanVoyage)** | 스페셜티 커피 & 큐레이션 | Vanilla JS, Interactive SVG, Canvas 3D, Paperlogy UI | [`drbrookskim.github.io/beanvoyage`](https://drbrookskim.github.io/beanvoyage/) |
+| 2 | **#13** | **EpochWave** | 역사 & 시장 파동 | Cloudflare Pages/Workers, Time Circuits, Canvas Chart | [`epochwave.pages.dev`](https://epochwave.pages.dev/) |
 | 2 | **#12** | **Dr. Brooks Money & Knowledge Report** | 산업 리포트 아카이브 | Cloudflare Pages, GitHub API, HTML Signal Viewer | [`drbrooks-moneyreport.pages.dev`](https://drbrooks-moneyreport.pages.dev/) |
 | 3 | **#11** | **NOSTOS: Buy the Dip** | 전략 시뮬레이션 | Chart.js, Chart.js Zoom, FontAwesome 6 | [`drbrookskim.github.io/buythedip`](https://drbrookskim.github.io/buythedip/) |
 | 4 | **#10** | **Chart Deep Dive** | 차트 기술적 분석 | Next.js 14, Turbopack, Canvas Chart | [`chartdeepdive.vercel.app`](https://chartdeepdive.vercel.app/) |
@@ -54,6 +55,15 @@
 ---
 
 ## 4. 작업 세션 히스토리 (Work Log)
+
+### [2026-12-26] 14번째 서비스 CoBTS (BeanVoyage) 신규 연동 & 전방위 동기화
+- **CoBTS (BeanVoyage) (#14) 카탈로그 데이터셋 추가:**
+  - `services.json`, `app.js`(`DEFAULT_SERVICES`), `about.html`(`RAW_SERVICES` 3D 행성 `roast_ember` 노드)에 Release #14 신규 등록.
+  - 서비스 정보: `https://drbrookskim.github.io/beanvoyage/`, 4대 향미 다이얼(산미·단맛·바디·고소함) 기반 15개 원산지 매칭, 블렌드 조합 스튜디오, 생두 가공·8단계 로스팅 열분해, 공식 원두 감정서(Dossier).
+  - 테마 컬러 `#F25533` (Flame Orange), 아이콘 `fa-solid fa-mug-hot`, 카테고리 `lifestyle`.
+- **포털 및 문서 동기화:**
+  - `index.html`, `about.html` 카운트 `13` → `14` 갱신 및 캐시 버스팅 `?v=20261226_01` 적용.
+  - `README.md`, `CLAUDE.md`, `memory.md` 최신 서비스 목록 및 이력 반영.
 
 ### [2026-12-25] drbrooks.pages.dev 에디토리얼 2컬럼 UX 레이아웃 적용 & GitHub Pages 반영
 - **UX 레이아웃 전면 개편 (`7e814ca`):**

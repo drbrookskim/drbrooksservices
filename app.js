@@ -1,6 +1,6 @@
 /**
  * DR. BROOKS SERVICES — MAIN APPLICATION LOGIC
- * Descending Reverse Order (#12 -> #01)
+ * Descending Reverse Order (#14 -> #01)
  */
 
 (function () {
@@ -8,6 +8,33 @@
 
   // --- 1. Built-in Fallback Data (Guarantees Instant Load via file:// or http://) ---
   const DEFAULT_SERVICES = [
+    {
+      "id": 14,
+      "slug": "beanvoyage",
+      "title": "CoBTS (BeanVoyage)",
+      "titleEn": "CoBTS — Coffee Bean Tracking Service",
+      "tagline": "원산지 매칭 · 생두 가공 · 로스팅 · 구매처 통합 스페셜티 커피 보드",
+      "taglineEn": "Specialty Coffee Origin Matching, Roasting & Dossier Board",
+      "description": "맛의 키워드와 4대 향미 다이얼(산미·단맛·바디·고소함)로 15개 스페셜티 원산지와 블렌드 비율을 조합하고, 생두 가공 공정·8단계 로스팅 열분해·맞춤 구매처·공식 원두 감정서(Dossier)까지 한 장의 인터랙티브 보드에서 탐색하는 서비스입니다.",
+      "url": "https://drbrookskim.github.io/beanvoyage/",
+      "domain": "drbrookskim.github.io",
+      "category": "lifestyle",
+      "categoryLabel": "스페셜티 커피 & 큐레이션",
+      "categoryEn": "Specialty Coffee & Curation",
+      "tags": ["Specialty Coffee", "Blend Studio", "Sensory Matching", "Roasting", "Dossier"],
+      "techStack": ["Vanilla JS", "Interactive SVG", "Canvas 3D", "Paperlogy UI", "GitHub Pages"],
+      "highlights": [
+        "4대 향미 다이얼(산미·단맛·바디·고소함) 기반 15개 원산지 실시간 매칭",
+        "최대 4종 원두 드래그·비율 조합 블렌드 스튜디오 & 총량 계산기",
+        "생두 가공·8단계 로스팅 열분해 시뮬레이션 및 인쇄용 공식 감정서(Dossier)"
+      ],
+      "themeColor": "#F25533",
+      "gradient": "linear-gradient(135deg, #f25533 0%, #c2410c 100%)",
+      "icon": "fa-solid fa-mug-hot",
+      "badge": "Release #14",
+      "order": 14,
+      "year": "2026"
+    },
     {
       "id": 13,
       "slug": "epochwave",
@@ -454,7 +481,7 @@
   // --- 6. Data Loading ---
   async function loadServicesData() {
     try {
-      const response = await fetch('services.json?v=20261225_01');
+      const response = await fetch('services.json?v=20261226_01');
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
