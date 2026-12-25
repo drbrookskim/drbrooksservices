@@ -41,11 +41,16 @@
     --ink-muted: #76766e;
     --accent: #1d4ed8;
     --accent-soft: rgba(29, 78, 216, 0.08);
-    --nav-bg: rgba(250, 250, 248, 0.88);
-    --backdrop-bg: rgba(20, 20, 19, 0.42);
+    --nav-bg: rgba(250, 250, 248, 0.9);
+    --backdrop-bg: rgba(20, 20, 19, 0.44);
     --shadow-modal: 0 24px 64px -16px rgba(20, 20, 19, 0.22);
 
-    /* Legacy token aliases used in inline JS/HTML */
+    /* Accent semantic dots for hosting distribution */
+    --host-gh: #141413;
+    --host-cf: #ea580c;
+    --host-vc: #1d4ed8;
+
+    /* Legacy token aliases used in JS */
     --text-pure: var(--ink);
     --text-primary: var(--ink);
     --text-muted: var(--ink-secondary);
@@ -54,8 +59,9 @@
     --cyber-cyan: var(--accent);
     --aurora-emerald: #059669;
     --pulse-rose: #e11d48;
-    --radius-lg: 10px;
-    --radius-md: 6px;
+    --radius-lg: 12px;
+    --radius-md: 7px;
+    --radius-sm: 5px;
     --radius-full: 9999px;
 
     --pane-max: 860px;
@@ -76,14 +82,17 @@
     --ink-muted: #7d7d76;
     --accent: #60a5fa;
     --accent-soft: rgba(96, 165, 250, 0.14);
-    --nav-bg: rgba(12, 12, 14, 0.88);
-    --backdrop-bg: rgba(0, 0, 0, 0.65);
+    --nav-bg: rgba(12, 12, 14, 0.9);
+    --backdrop-bg: rgba(0, 0, 0, 0.68);
     --shadow-modal: 0 28px 72px -16px rgba(0, 0, 0, 0.72);
+    --host-gh: #f4f4f0;
+    --host-cf: #fb923c;
+    --host-vc: #60a5fa;
     --aurora-emerald: #34d399;
     --pulse-rose: #fb7185;
   }
 
-  /* --- 2. Base Reset --- */
+  /* --- 2. Base Reset & Typography --- */
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -94,6 +103,7 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -103,27 +113,15 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     overflow-x: hidden;
     transition: background-color var(--t-base), color var(--t-base);
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
-    font-family: inherit;
-    color: inherit;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Subtle top scroll progress bar */
   .scroll-progress-bar {
@@ -134,11 +132,7 @@
     height: 2px;
     background-color: var(--accent);
     z-index: 1000;
-    transition: width 0.08s linear;
-  }
-
-  .ambient-canvas {
-    display: none;
+    transition: width 0.06s linear;
   }
 
   /* --- 3. Sticky Minimal Top Navigation --- */
@@ -194,7 +188,7 @@
 
   .brand-name {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--ink);
@@ -209,17 +203,34 @@
   }
 
   .nav-link {
+    position: relative;
     font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 500;
     color: var(--ink-muted);
-    transition: color var(--t-fast);
+    padding: 4px 0;
     white-space: nowrap;
+    transition: color var(--t-fast);
   }
 
-  .nav-link:hover,
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
   .nav-link.active {
     color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background-color: var(--accent);
+    border-radius: 1px;
   }
 
   .nav-actions {
@@ -277,21 +288,21 @@
     display: none;
   }
 
-  /* --- 4. Single-Pane Centered Editorial Container --- */
+  /* --- 4. Single-Pane Editorial Monograph Shell --- */
   .app-shell {
     width: 100%;
     max-width: var(--pane-max);
     margin: 0 auto;
-    padding: 56px 24px 96px;
+    padding: 64px 24px 96px;
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 80px;
   }
 
-  /* --- 5. Hero Section (1-Pane) --- */
+  /* --- 5. Hero Section --- */
   .hero-wrapper {
-    padding-bottom: 48px;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
   }
 
   .hero-eyebrow {
@@ -304,7 +315,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .live-dot {
@@ -315,26 +326,20 @@
   }
 
   .hero-headline {
-    font-size: clamp(32px, 4.6vw, 44px);
+    font-size: clamp(34px, 4.8vw, 48px);
     font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
     color: var(--ink);
-    margin-bottom: 20px;
-    word-break: keep-all;
-  }
-
-  .gradient-text {
-    color: var(--ink);
+    margin-bottom: 22px;
   }
 
   .hero-lead {
-    font-size: 15.5px;
-    line-height: 1.75;
+    font-size: 16px;
+    line-height: 1.78;
     color: var(--ink-secondary);
     max-width: 720px;
-    margin-bottom: 32px;
-    word-break: keep-all;
+    margin-bottom: 36px;
   }
 
   .hero-lead strong {
@@ -342,13 +347,14 @@
     font-weight: 600;
   }
 
-  /* 4-Column Inline Telemetry Strip */
+  /* Inline Telemetry Strip */
   .telemetry-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    padding-top: 24px;
+    padding: 24px 0;
     border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
 
   .telemetry-card {
@@ -359,11 +365,11 @@
 
   .telemetry-metric {
     font-family: var(--font-mono);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .telemetry-label {
@@ -380,102 +386,187 @@
     line-height: 1.45;
   }
 
-  /* --- 6. Shared Section Headings --- */
-  .chrono-section,
-  .section-wrap {
+  /* Hosting Distribution Bar (Live-computed from RAW_SERVICES) */
+  .hosting-strip {
+    margin-top: 22px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    scroll-margin-top: 84px;
+    gap: 10px;
   }
 
-  .section-wrap {
-    padding-top: 48px;
-    border-top: 1px solid var(--border);
+  .hosting-bar {
+    height: 6px;
+    width: 100%;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    background-color: var(--bg);
   }
 
-  .section-tag {
+  .hosting-seg {
+    height: 100%;
+    border-radius: 2px;
+    transition: opacity var(--t-fast);
+  }
+
+  .hosting-seg.gh { background-color: var(--host-gh); }
+  .hosting-seg.cf { background-color: var(--host-cf); }
+  .hosting-seg.vc { background-color: var(--host-vc); }
+
+  .hosting-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .hosting-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .hosting-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hosting-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .hosting-swatch.gh { background-color: var(--host-gh); }
+  .hosting-swatch.cf { background-color: var(--host-cf); }
+  .hosting-swatch.vc { background-color: var(--host-vc); }
+
+  .hosting-item strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* --- 6. Editorial Section Headers --- */
+  .section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 56px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 76px;
+  }
+
+  .section-head-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .section-head-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
   }
 
-  .section-title,
-  .chrono-title-group h2 {
-    font-size: clamp(24px, 3vw, 28px);
+  .section-title {
+    font-size: clamp(24px, 3vw, 30px);
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.25;
+    line-height: 1.22;
     color: var(--ink);
-    word-break: keep-all;
   }
 
-  .section-description,
-  .chrono-title-group p {
+  .section-description {
     font-size: 14.5px;
-    line-height: 1.7;
+    line-height: 1.72;
     color: var(--ink-secondary);
-    max-width: 720px;
-    word-break: keep-all;
+    max-width: 680px;
   }
 
-  .chrono-title-group {
+  /* --- 7. 3D Chrono-Spatial Orbit (Unobstructed Viewport + Docked Inspector) --- */
+  .chrono-toolbar {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  /* --- 7. 3D Chrono-Spatial Orbit Section --- */
-  .chrono-header {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .cam-controls {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn-cam-preset {
-    height: 32px;
-    padding: 0 12px;
+    padding: 3px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background-color: var(--surface);
+    gap: 2px;
+  }
+
+  .btn-cam-preset {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 500;
-    color: var(--ink-secondary);
+    color: var(--ink-muted);
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+    transition: background-color var(--t-fast), color var(--t-fast);
   }
 
   .btn-cam-preset:hover {
-    border-color: var(--border-strong);
     color: var(--ink);
-    background-color: var(--surface-hover);
   }
 
   .btn-cam-preset.active {
-    border-color: var(--ink);
     background-color: var(--ink);
     color: var(--bg);
+    font-weight: 600;
   }
 
-  /* Keep canvas deep-space dark so stars & planets stay crisp in both themes */
+  .canvas-hint-inline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .viewport-frame {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--surface);
+  }
+
   .viewport-3d-box {
     position: relative;
     width: 100%;
-    height: 460px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-strong);
+    height: 440px;
     background: #07090f;
     overflow: hidden;
   }
@@ -491,137 +582,169 @@
     cursor: grabbing;
   }
 
-  .hud-3d-tooltip {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    max-width: 280px;
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(12, 12, 14, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #f4f4f0;
-    pointer-events: none;
-    transition: opacity 0.2s var(--ease);
+  /* Docked Inspector Bar directly below the canvas (Zero overlap!) */
+  .docked-inspector {
+    padding: 18px 20px;
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .hud-top {
+  .inspector-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 10px;
+  }
+
+  .inspector-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .hud-badge {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
-    color: #60a5fa;
+    padding: 2px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
   }
 
   .hud-era {
     font-family: var(--font-mono);
-    font-size: 10px;
-    color: #9ca3af;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .inspector-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
   }
 
   .hud-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
-    color: #f4f4f0;
-    margin-bottom: 3px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
   .hud-tagline {
-    font-size: 11.5px;
-    color: #cbd5e1;
-    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
   }
 
   .hud-desc {
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: #94a3b8;
-    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-muted);
   }
 
-  .hud-action {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: #94a3b8;
-  }
-
-  .viewport-overlay-hint {
-    position: absolute;
-    bottom: 12px;
-    right: 14px;
-    padding: 6px 11px;
-    border-radius: var(--radius-full);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(12, 12, 14, 0.72);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: #cbd5e1;
+  .inspector-actions {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    pointer-events: none;
+    gap: 8px;
   }
 
-  /* Evolution Stages — 1-pane hairline list */
-  .evolution-stages-grid {
+  .inspector-btn {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+  }
+
+  .inspector-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .inspector-btn.primary {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  /* Evolution Stages — Crisp 2-Column Row Alignment inside 1-Pane */
+  .evolution-stages-list {
     display: flex;
     flex-direction: column;
     border-top: 1px solid var(--border);
-    margin-top: 8px;
   }
 
-  .stage-box {
+  .stage-row {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-columns: 116px minmax(0, 1fr);
     gap: 8px 24px;
-    padding: 18px 8px;
+    padding: 20px 4px;
     border-bottom: 1px solid var(--border);
-    align-items: baseline;
+    align-items: start;
   }
 
-  .stage-tag {
+  .stage-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  .stage-code {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .stage-phase {
+    font-size: 12px;
     color: var(--ink-muted);
-    letter-spacing: 0.04em;
+  }
+
+  .stage-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
   }
 
   .stage-name {
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 4px;
+    line-height: 1.35;
   }
 
   .stage-summary {
-    grid-column: 2;
     font-size: 13.5px;
     color: var(--ink-secondary);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
-  /* --- 8. System Matrix (1-Pane Filter + Search + Index Rows) --- */
+  /* --- 8. System Matrix (1-Pane Catalog) --- */
   .matrix-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 4px 0 8px;
   }
 
   .filter-ribbon {
@@ -633,7 +756,7 @@
   .filter-chip {
     padding: 5px 11px;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background-color: var(--surface);
     font-size: 12px;
     font-weight: 500;
@@ -657,7 +780,7 @@
     position: relative;
     min-width: 220px;
     flex: 1;
-    max-width: 280px;
+    max-width: 260px;
   }
 
   .search-icon {
@@ -665,17 +788,17 @@
     left: 11px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-muted);
     pointer-events: none;
   }
 
   .search-input {
     width: 100%;
-    height: 34px;
-    padding: 0 12px 0 32px;
+    height: 32px;
+    padding: 0 32px 0 30px;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background-color: var(--surface);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -683,16 +806,23 @@
     transition: border-color var(--t-fast);
   }
 
-  .search-input::placeholder {
+  .search-input::placeholder { color: var(--ink-muted); }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
     color: var(--ink-muted);
+    pointer-events: none;
   }
 
-  .search-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  /* 1-Pane Matrix List */
   .matrix-grid {
     display: flex;
     flex-direction: column;
@@ -700,10 +830,10 @@
   }
 
   .matrix-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px 12px 24px 6px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 12px 22px 4px;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
     transition: background-color var(--t-fast), padding-left var(--t-fast);
@@ -711,40 +841,43 @@
 
   .matrix-card:hover {
     background-color: var(--surface-hover);
-    padding-left: 14px;
+    padding-left: 12px;
+  }
+
+  .matrix-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    padding-top: 4px;
+    transition: color var(--t-fast);
+  }
+
+  .matrix-card:hover .matrix-num {
+    color: var(--accent);
+  }
+
+  .matrix-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .card-head {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 4px;
-  }
-
-  .card-seq {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
-  }
-
-  .card-domain-badge {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-muted);
-  }
-
-  .card-title-group {
-    margin-bottom: 6px;
+    gap: 8px 12px;
   }
 
   .card-main-title {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
+    line-height: 1.3;
     transition: color var(--t-fast);
   }
 
@@ -752,50 +885,19 @@
     color: var(--accent);
   }
 
-  .card-tagline {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-top: 2px;
-  }
-
-  .card-body-desc {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--ink-secondary);
-  }
-
-  .card-pills-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
-  }
-
-  .tech-chip {
-    padding: 2px 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background-color: var(--surface);
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
-
   .card-foot-actions {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .btn-launch-site,
   .btn-detail-trigger {
-    height: 29px;
-    padding: 0 11px;
+    height: 27px;
+    padding: 0 10px;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background-color: var(--surface);
     font-family: var(--font-mono);
     font-size: 11px;
@@ -803,7 +905,8 @@
     color: var(--ink-secondary);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
     transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
   }
 
@@ -819,28 +922,86 @@
     background-color: var(--accent-soft);
   }
 
-  /* --- 9. Four Architectural Pillars (1-Pane Rows) --- */
-  .pillars-quad {
+  .card-tagline {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .card-body-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .card-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .card-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--card-accent, var(--accent));
+    display: inline-block;
+  }
+
+  .card-meta-sep {
+    color: var(--border-strong);
+  }
+
+  .card-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-chip {
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  /* --- 9. Four Architectural Pillars --- */
+  .pillars-list {
     display: flex;
     flex-direction: column;
     border-top: 1px solid var(--border);
   }
 
-  .pillar-panel {
+  .pillar-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 24px 6px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 4px;
     border-bottom: 1px solid var(--border);
+    align-items: baseline;
   }
 
   .pillar-num {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
     color: var(--ink-muted);
-    margin-bottom: 6px;
+  }
+
+  .pillar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .pillar-heading {
@@ -848,12 +1009,11 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
-    margin-bottom: 8px;
   }
 
   .pillar-text {
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.72;
     color: var(--ink-secondary);
   }
 
@@ -866,77 +1026,154 @@
     font-family: var(--font-mono);
     font-size: 11.5px;
     color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 2px;
   }
 
   .pillar-proof code {
-    padding: 2px 6px;
+    padding: 2px 7px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background-color: var(--surface);
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 11px;
   }
 
-  /* --- 10. Comparison Section (1-Pane Stacked Panels) --- */
-  .comparison-split {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .comp-column {
+  /* --- 10. Editorial Comparison Table --- */
+  .comparison-table-wrap {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background-color: var(--surface);
-    padding: 24px;
+    overflow: hidden;
   }
 
-  .comp-column.hero-comp {
-    border-color: var(--border-strong);
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.6;
   }
 
-  .comp-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
+  .comparison-table th,
+  .comparison-table td {
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comparison-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comparison-table thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background-color: var(--bg);
+  }
+
+  .comparison-table thead th.col-hero {
+    color: var(--accent);
+  }
+
+  .comparison-table td.col-dim {
+    width: 140px;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    margin-bottom: 16px;
-    color: var(--ink) !important;
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  .comp-items-list {
-    list-style: none;
+  .comparison-table td.col-legacy {
+    color: var(--ink-muted);
+  }
+
+  .comparison-table td.col-hero {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* --- 11. Closing Note / CTA --- */
+  .closing-note {
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .closing-copy {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 4px;
   }
 
-  .comp-item {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 10px;
-    align-items: start;
-    font-size: 14px;
-    line-height: 1.6;
+  .closing-copy strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .closing-copy span {
+    font-size: 13.5px;
     color: var(--ink-secondary);
   }
 
-  .comp-item strong {
-    color: var(--ink);
-    font-weight: 600;
+  .closing-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .comp-icon {
+  .btn-closing {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
-    font-weight: 700;
-    line-height: 1.6;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
   }
 
-  /* --- 11. Native <dialog> Modal --- */
+  .btn-closing.primary {
+    background-color: var(--ink);
+    border: 1px solid var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-closing.primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-closing.secondary {
+    background-color: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+  }
+
+  .btn-closing.secondary:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--ink);
+  }
+
+  /* --- 12. Native <dialog> Modal --- */
   #serviceModal {
     width: min(640px, calc(100vw - 32px));
     max-height: calc(100vh - 48px);
@@ -971,6 +1208,14 @@
     justify-content: space-between;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
+  }
+
+  .card-seq {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
   }
 
   .modal-close-btn {
@@ -1057,7 +1302,7 @@
   .btn-modal-primary {
     height: 36px;
     padding: 0 15px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
@@ -1090,7 +1335,7 @@
     color: #ffffff;
   }
 
-  /* --- 12. Toast --- */
+  /* --- 13. Toast --- */
   .toast-region {
     position: fixed;
     bottom: 24px;
@@ -1117,33 +1362,65 @@
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   }
 
-  /* --- 13. Minimal Editorial Footer --- */
+  /* --- 14. Minimal Editorial Footer --- */
   .app-footer {
     border-top: 1px solid var(--border);
-    padding: 28px 24px 36px;
-    text-align: center;
-    color: var(--ink-muted);
-    font-size: 12px;
+    background-color: var(--bg);
   }
 
-  .footer-meta {
+  .footer-inner {
     max-width: var(--pane-max);
-    margin: 0 auto 6px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .btn-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--ink-muted);
+    transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
   }
 
-  /* --- 14. Responsive --- */
+  .btn-back-to-top:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    background-color: var(--surface-hover);
+  }
+
+  /* --- 15. Responsive --- */
   @media (max-width: 760px) {
-    .nav-menu {
-      display: none;
-    }
+    .nav-menu { display: none; }
 
     .app-shell {
-      padding: 36px 16px 72px;
-      gap: 56px;
+      padding: 40px 16px 72px;
+      gap: 60px;
+    }
+
+    .section-block {
+      padding-top: 40px;
+    }
+
+    .section-head-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
     }
 
     .telemetry-grid {
@@ -1151,25 +1428,63 @@
       gap: 16px;
     }
 
-    .stage-box {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-
-    .stage-summary {
-      grid-column: 1;
-    }
-
     .viewport-3d-box {
-      height: 360px;
+      height: 340px;
     }
 
-    .hud-3d-tooltip {
-      max-width: calc(100% - 24px);
+    .stage-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .matrix-card,
+    .pillar-row {
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 12px;
     }
 
     .search-box-wrap {
       max-width: 100%;
+    }
+
+    .comparison-table thead { display: none; }
+    .comparison-table,
+    .comparison-table tbody,
+    .comparison-table tr,
+    .comparison-table td {
+      display: block;
+      width: 100%;
+    }
+    .comparison-table tr {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table tr:last-child { border-bottom: none; }
+    .comparison-table td {
+      border-bottom: none;
+      padding: 3px 0;
+    }
+    .comparison-table td.col-dim {
+      width: auto;
+      margin-bottom: 4px;
+    }
+    .comparison-table td.col-legacy::before {
+      content: "기존 — ";
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .comparison-table td.col-hero::before {
+      content: "Dr. Brooks — ";
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
   }
 </style>
@@ -1184,14 +1499,14 @@
     <div class="nav-wrapper">
       <a href="#hero" class="nav-brand">
         <span class="brand-icon-pulse" aria-hidden="true">B</span>
-        <span class="brand-name">DR. BROOKS SERVICES / ABOUT</span>
+        <span class="brand-name">DR. BROOKS / ABOUT</span>
       </a>
 
-      <ul class="nav-menu">
-        <li><a href="#chrono3d" class="nav-link">궤적</a></li>
-        <li><a href="#matrix" class="nav-link">매트릭스</a></li>
-        <li><a href="#pillars" class="nav-link">원칙</a></li>
-        <li><a href="#comparison" class="nav-link">비교</a></li>
+      <ul class="nav-menu" id="topNavMenu">
+        <li><a href="#chrono3d" class="nav-link active">01 궤적</a></li>
+        <li><a href="#matrix" class="nav-link">02 매트릭스</a></li>
+        <li><a href="#pillars" class="nav-link">03 원칙</a></li>
+        <li><a href="#comparison" class="nav-link">04 비교</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1207,288 +1522,321 @@
     </div>
   </nav>
 
-  <!-- App Shell -->
   <main class="app-shell">
 
     <!-- HERO / EDITORIAL THESIS -->
     <header class="hero-wrapper" id="hero">
-      <div class="hero-panel">
-        <div class="hero-eyebrow">
-          <span class="live-dot"></span>
-          <span>Autonomous Edge &amp; Quant Intelligence Hub</span>
-        </div>
-        
-        <h1 class="hero-headline">
-          과거의 계산기에서 미래의 자율 에이전트까지<br>
-          <span class="gradient-text">13개의 3차원 인텔리전스 진화 궤적</span>
-        </h1>
-        
-        <p class="hero-lead">
-          <strong>Dr. Brooks Services</strong>는 2026년 초 단순 교차환율 계산기(환율 NOW)로 출발하여, 퀀트 4계층 주식 진단, 지식 그래프, 에이전트 스킬 번들을 거쳐 거시경제 밸류체인 리포트(Dr. Brooks Money & Knowledge Report)와 70년 역사·시장 파동 아카이브(EpochWave), 그리고 미래의 다중 자율 에이전트 지평으로 팽창하는 <strong>3차원 지식·도구 연쇄망</strong>입니다.
-        </p>
+      <div class="hero-eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>ARCHITECTURE NOTE · 2026 EDITION</span>
+      </div>
 
-        <!-- Live Telemetry Stats -->
-        <div class="telemetry-grid">
-          <div class="telemetry-card">
-            <div class="telemetry-metric cyan">13 + ∞</div>
-            <div class="telemetry-label">Timeline Nodes</div>
-            <div class="telemetry-sub">환율 NOW ~ EpochWave ~ 미래 지평</div>
-          </div>
-          <div class="telemetry-card">
-            <div class="telemetry-metric emerald">0.1s</div>
-            <div class="telemetry-label">Edge Latency</div>
-            <div class="telemetry-sub">Cloudflare Pages &amp; Vercel 엣지</div>
-          </div>
-          <div class="telemetry-card">
-            <div class="telemetry-metric amber">4-Layer</div>
-            <div class="telemetry-label">Quant Analysis</div>
-            <div class="telemetry-sub">펀더멘털 · 해자 · 정성 · 기술 지표</div>
-          </div>
-          <div class="telemetry-card">
-            <div class="telemetry-metric violet">AGY/Claude</div>
-            <div class="telemetry-label">Agent Ready</div>
-            <div class="telemetry-sub">스킬 패키지 &amp; 프롬프트 툴킷 연동</div>
-          </div>
+      <h1 class="hero-headline">
+        하나의 환율 계산기에서<br>
+        13개의 웹 프로덕트까지.
+      </h1>
+
+      <p class="hero-lead">
+        <strong>Dr. Brooks Services</strong>는 단순 교차환율 계산기(환율 NOW)에서 출발해,
+        4계층 주식 진단과 백테스팅, 지식 그래프, 에이전트 스킬 번들, 거시경제 리포트,
+        그리고 70년 역사와 시장의 파동을 잇는 아카이브(EpochWave)까지
+        하나의 흐름으로 이어지는 개인 프로덕트 생태계입니다.
+      </p>
+
+      <!-- 4-Column Key Facts Strip -->
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <div class="telemetry-metric">13</div>
+          <div class="telemetry-label">LIVE SERVICES</div>
+          <div class="telemetry-sub">환율 NOW → EpochWave</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="telemetry-metric">3</div>
+          <div class="telemetry-label">EDGE PLATFORMS</div>
+          <div class="telemetry-sub">GitHub · Cloudflare · Vercel</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="telemetry-metric">4-Layer</div>
+          <div class="telemetry-label">ANALYSIS MODEL</div>
+          <div class="telemetry-sub">펀더멘털 · 해자 · 정성 · 기술</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="telemetry-metric">$0</div>
+          <div class="telemetry-label">INFRA COST / MO</div>
+          <div class="telemetry-sub">정적 엣지 기반 무중단 운영</div>
+        </div>
+      </div>
+
+      <!-- Live Hosting Distribution Bar -->
+      <div class="hosting-strip" aria-label="배포 플랫폼 분포">
+        <div class="hosting-bar" id="hostingBar"></div>
+        <div class="hosting-legend">
+          <div class="hosting-legend-items" id="hostingLegend"></div>
+          <span>13개 독립 배포 · 장애 완전 격리</span>
         </div>
       </div>
     </header>
 
-    <!-- SECTION: 3D CHRONO-SPATIAL CHAIN & ORBIT ENGINE -->
-    <section class="chrono-section" id="chrono3d">
-      <div class="chrono-header">
-        <div class="chrono-title-group">
-          <span class="section-tag">3D Deep Space Cosmos &amp; Planetary Pathway</span>
-          <h2>3차원 심우주 진화 궤도 &amp; 행성계 (Celestial Planetary Highway)</h2>
-          <p>
-            <strong>행성을 잡고 부드럽게 끌면 중력 궤도를 따라 각 행성이 순차적으로 딸려옵니다.</strong> 3D 우주 영역 내 휠 스크롤은 심우주 공간 안에서만 독립적으로 작동하며, 다채로운 성운(Nebulae)과 별무리 사이를 유영할 수 있습니다.
+    <!-- 01. INTERACTIVE EVOLUTION ORBIT -->
+    <section class="section-block" id="chrono3d">
+      <div class="section-head-row">
+        <span class="section-index">01</span>
+        <div class="section-head-content">
+          <span class="section-kicker">EVOLUTION MAP</span>
+          <h2 class="section-title">13개 서비스의 진화 궤적</h2>
+          <p class="section-description">
+            노드를 드래그해 시공간 궤도를 둘러보고, 행성 위에 마우스를 올리거나 더블클릭하면
+            아래 인스펙터와 상세 모달에서 각 프로덕트의 맥락을 확인할 수 있습니다.
           </p>
         </div>
+      </div>
 
-        <!-- Camera Perspective Presets -->
+      <div class="chrono-toolbar">
         <div class="cam-controls" id="camControlsGroup">
-          <button class="btn-cam-preset active" data-view="orbit">
-            <i class="fa-solid fa-globe"></i> 🌌 은하 전체 조망
-          </button>
-          <button class="btn-cam-preset" data-view="journey">
-            <i class="fa-solid fa-route"></i> ⏳ 성간 항해 시점
-          </button>
-          <button class="btn-cam-preset" data-view="horizon">
-            <i class="fa-solid fa-infinity"></i> 🚀 미래 지평 (Swarm)
-          </button>
+          <button class="btn-cam-preset active" data-view="orbit" type="button">전체 조망</button>
+          <button class="btn-cam-preset" data-view="journey" type="button">항해 시점</button>
+          <button class="btn-cam-preset" data-view="horizon" type="button">미래 지평</button>
         </div>
+        <span class="canvas-hint-inline">드래그: 이동 · 휠: 궤적 탐색 · 더블클릭: 상세 스펙</span>
       </div>
 
-      <!-- 3D Interactive Viewport -->
-      <div class="viewport-3d-box" id="viewport3d">
-        <canvas id="chronoCanvas"></canvas>
+      <div class="viewport-frame">
+        <div class="viewport-3d-box" id="viewport3d">
+          <canvas id="chronoCanvas"></canvas>
+        </div>
 
-        <!-- Dynamic Floating 3D Tooltip (HUD) -->
-        <div class="hud-3d-tooltip" id="hudTooltip">
-          <div class="hud-top">
-            <span class="hud-badge" id="hudBadge">EpochWave</span>
-            <span class="hud-era" id="hudEra">2026 Production</span>
+        <!-- Docked Inspector Panel (Zero canvas overlap) -->
+        <div class="docked-inspector" id="hudTooltip">
+          <div class="inspector-top">
+            <div class="inspector-meta">
+              <span class="hud-badge" id="hudBadge">EpochWave</span>
+              <span class="hud-era" id="hudEra">2026 Production</span>
+              <span class="tech-chip" id="hudTech">Cloudflare Pages</span>
+            </div>
+            <div class="inspector-actions">
+              <button class="inspector-btn" id="inspectorDetailBtn" type="button">상세 스펙 →</button>
+              <a class="inspector-btn primary" id="inspectorLaunchBtn" href="https://epochwave.pages.dev/" target="_blank" rel="noopener">방문 ↗</a>
+            </div>
           </div>
-          <h4 class="hud-title" id="hudTitle">EpochWave</h4>
-          <div class="hud-tagline" id="hudTagline">1955 → 2026 역사와 시장의 파동 인터랙티브 아카이브</div>
+          <div class="inspector-title-row">
+            <h3 class="hud-title" id="hudTitle">EpochWave</h3>
+            <span class="hud-tagline" id="hudTagline">1955 → 2026 역사와 시장의 파동 인터랙티브 아카이브</span>
+          </div>
           <p class="hud-desc" id="hudDesc">
-            영화 〈백 투 더 퓨처〉 시간 지평 70년간의 대사건과 한·미 4대 증시 궤적을 타임서킷으로 연결한 아카이브입니다.
+            영화 〈백 투 더 퓨처〉 콘셉트로 70년간의 대사건과 한·미 4대 증시 궤적을 타임서킷으로 연결한 아카이브입니다.
           </p>
-          <div class="hud-action">
-            <span class="hud-click-hint"><i class="fa-solid fa-arrow-pointer"></i> 더블클릭하여 행성 스펙 열기</span>
-            <span class="tech-chip" id="hudTech" style="color: var(--cyber-cyan);">Cloudflare Pages</span>
-          </div>
-        </div>
-
-        <div class="viewport-overlay-hint">
-          <i class="fa-solid fa-satellite" style="color: var(--cyber-cyan);"></i>
-          <span><strong>행성 드래그</strong>: 중력 궤도 이동 • <strong>더블클릭</strong>: 행성 스펙 • <strong>휠 스크롤</strong>: 은하 궤적 탐항</span>
         </div>
       </div>
 
-      <!-- Evolutionary Stages Breakdown -->
-      <div class="evolution-stages-grid">
-        <div class="stage-box" style="--stage-color: #0E9080;">
-          <div class="stage-tag">STAGE 01 • 기틀 조성기</div>
-          <div class="stage-name">통화 &amp; 퀀트 진단 (환율 NOW · 위스키 · SIGNNITH · EquiSense)</div>
-          <div class="stage-summary">실시간 교차환율(환율 NOW), 위스키 큐레이션, 실시간 수급(SIGNNITH), 4계층 주식 진단(EquiSense)</div>
+      <!-- 4 Evolution Stages (Clean aligned 1-pane rows) -->
+      <div class="evolution-stages-list">
+        <div class="stage-row">
+          <div class="stage-meta">
+            <span class="stage-code">STAGE 01</span>
+            <span class="stage-phase">기틀 조성기</span>
+          </div>
+          <div class="stage-content">
+            <div class="stage-name">통화 · 큐레이션 · 시장 진단</div>
+            <div class="stage-summary">환율 NOW, 오늘의 위스키, SIGNNITH, EquiSense — 일상 도구에서 실시간 수급과 4계층 주식 분석으로 확장된 출발점</div>
+          </div>
         </div>
-
-        <div class="stage-box" style="--stage-color: #38bdf8;">
-          <div class="stage-tag">STAGE 02 • 지식망 확장기</div>
-          <div class="stage-name">지식 그래프 &amp; 기획 (Thoughts · News Finder · PITL · gitmark)</div>
-          <div class="stage-summary">3D 지식 그래프(Thoughts), AI 실시간 뉴스(NewsFinder), 제품 기획(PITL), 지능형 북마크 PWA(gitmark)</div>
+        <div class="stage-row">
+          <div class="stage-meta">
+            <span class="stage-code">STAGE 02</span>
+            <span class="stage-phase">지식망 확장기</span>
+          </div>
+          <div class="stage-content">
+            <div class="stage-name">지식 그래프 · 뉴스 · 기획 워크스페이스</div>
+            <div class="stage-summary">Dr. Brooks Thoughts, Signnith News Finder, PITL, gitmark — 생각·정보·기획을 구조화하는 작업 도구군</div>
+          </div>
         </div>
-
-        <div class="stage-box" style="--stage-color: #9d4edd;">
-          <div class="stage-tag">STAGE 03 • 에이전틱 완성기</div>
-          <div class="stage-name">에이전트 스킬 &amp; 전략·시계열 (SkillBoard · Chart Deep Dive · Buy the Dip · Money &amp; Knowledge Report · EpochWave)</div>
-          <div class="stage-summary">에이전트 스킬 허브(SkillBoard), 캔들 차트(Chart Deep Dive), 눌림목 백테스팅(Buy the Dip), 밸류체인(Money &amp; Knowledge Report), 70년 역사·시장 파동(EpochWave)</div>
+        <div class="stage-row">
+          <div class="stage-meta">
+            <span class="stage-code">STAGE 03</span>
+            <span class="stage-phase">에이전틱 완성기</span>
+          </div>
+          <div class="stage-content">
+            <div class="stage-name">에이전트 스킬 · 전략 시뮬레이션 · 시계열 아카이브</div>
+            <div class="stage-summary">SkillBoard, Chart Deep Dive, NOSTOS: Buy the Dip, Money &amp; Knowledge Report, EpochWave — 분석과 실행을 연결한 완성 단계</div>
+          </div>
         </div>
-
-        <div class="stage-box" style="--stage-color: #f43f5e;">
-          <div class="stage-tag">STAGE 04 • 무한 확장기</div>
-          <div class="stage-name">자율 에이전트 스웜 (Autonomous Multi-Agent Swarm)</div>
-          <div class="stage-summary">스스로 시그널을 수집하고 분석 리포트를 생산하여 포털을 자율 확장하는 Autonomous Multi-Agent Matrix</div>
+        <div class="stage-row">
+          <div class="stage-meta">
+            <span class="stage-code">STAGE 04</span>
+            <span class="stage-phase">다음 지평</span>
+          </div>
+          <div class="stage-content">
+            <div class="stage-name">자율 에이전트 스웜 (Next Horizon)</div>
+            <div class="stage-summary">시그널 수집, 리포트 작성, 포털 확장을 스스로 조율하는 다중 에이전트 워크플로우로의 진화</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION I: THE INTERACTIVE SYSTEM MATRIX -->
-    <section class="section-wrap" id="matrix">
-      <span class="section-tag">Interactive Catalog &amp; Component Inventory</span>
-      <h2 class="section-title">시스템 인텔리전스 매트릭스 (13대 핵심 서비스)</h2>
-      <p class="section-description">
-        카테고리 필터링 및 실시간 검색을 통해 각 애플리케이션의 세부 명세, 기술 스택, 핵심 혁신점을 즉각 탐색할 수 있습니다.
-      </p>
-
-      <!-- Matrix Control Toolbar -->
-      <div class="matrix-toolbar">
-        <div class="filter-ribbon" id="filterRibbon">
-          <button class="filter-chip active" data-filter="all">전체 (13)</button>
-          <button class="filter-chip" data-filter="finance">금융 / 외환 (6)</button>
-          <button class="filter-chip" data-filter="market">시장 / 파동 (1)</button>
-          <button class="filter-chip" data-filter="ai">AI / 에이전트 (2)</button>
-          <button class="filter-chip" data-filter="productivity">기획 / 생산성 (2)</button>
-          <button class="filter-chip" data-filter="knowledge">지식 / 라이프 (2)</button>
-        </div>
-
-        <div class="search-box-wrap">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="serviceSearch" class="search-input" placeholder="서비스명, 기술 스택 검색 (/)...">
+    <!-- 02. SYSTEM MATRIX -->
+    <section class="section-block" id="matrix">
+      <div class="section-head-row">
+        <span class="section-index">02</span>
+        <div class="section-head-content">
+          <span class="section-kicker">SERVICE INVENTORY</span>
+          <h2 class="section-title">13개 서비스 인벤토리</h2>
+          <p class="section-description">
+            출시 순서대로 정렬된 전체 서비스 카탈로그입니다. 카테고리 필터 또는 검색으로 원하는 프로덕트를 바로 찾을 수 있습니다.
+          </p>
         </div>
       </div>
 
-      <!-- Matrix Cards Grid -->
+      <div class="matrix-toolbar">
+        <div class="filter-ribbon" id="filterRibbon">
+          <button class="filter-chip active" data-filter="all" type="button">전체 (13)</button>
+          <button class="filter-chip" data-filter="finance" type="button">금융 / 외환 (6)</button>
+          <button class="filter-chip" data-filter="market" type="button">시장 / 파동 (1)</button>
+          <button class="filter-chip" data-filter="ai" type="button">AI / 에이전트 (2)</button>
+          <button class="filter-chip" data-filter="productivity" type="button">기획 / 생산성 (2)</button>
+          <button class="filter-chip" data-filter="knowledge" type="button">지식 / 라이프 (2)</button>
+        </div>
+
+        <div class="search-box-wrap">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="text" id="serviceSearch" class="search-input" placeholder="서비스명, 기술 스택 검색..." aria-label="서비스 검색">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </div>
+
       <div class="matrix-grid" id="matrixGridContainer">
         <!-- populated by JS -->
       </div>
     </section>
 
-    <!-- SECTION II: THE 4 ARCHITECTURAL PILLARS -->
-    <section class="section-wrap" id="pillars">
-      <span class="section-tag">System Architecture &amp; Engineering Principles</span>
-      <h2 class="section-title">4대 핵심 아키텍처 원칙</h2>
-      <p class="section-description">
-        Dr. Brooks 생태계가 제로 인프라 비용과 높은 복원력을 유지하며 지속 발전할 수 있는 구조적 비결입니다.
-      </p>
+    <!-- 03. ARCHITECTURAL PILLARS -->
+    <section class="section-block" id="pillars">
+      <div class="section-head-row">
+        <span class="section-index">03</span>
+        <div class="section-head-content">
+          <span class="section-kicker">DESIGN PRINCIPLES</span>
+          <h2 class="section-title">4대 설계 원칙</h2>
+          <p class="section-description">
+            인프라 비용을 0원으로 유지하면서도 빠른 응답성과 독립적인 확장성을 확보하는 구조적 기준입니다.
+          </p>
+        </div>
+      </div>
 
-      <div class="pillars-quad">
-        <!-- Pillar 1 -->
-        <article class="pillar-panel">
-          <div>
-            <div class="pillar-num">PILLAR 01</div>
-            <h3 class="pillar-heading">초경량 엣지 &amp; 서버리스 배포</h3>
+      <div class="pillars-list">
+        <article class="pillar-row">
+          <span class="pillar-num">01</span>
+          <div class="pillar-content">
+            <h3 class="pillar-heading">초경량 엣지 · 서버리스 배포</h3>
             <p class="pillar-text">
-              무거운 백엔드 RDBMS 대신 <strong>Cloudflare Pages, Vercel, GitHub Pages</strong>를 조합하여 전 세계 300+ 글로벌 엣지 PoP에서 지연 시간 없이 서빙합니다.
+              무거운 백엔드 RDBMS 대신 <strong>GitHub Pages, Cloudflare Pages, Vercel</strong>을 조합해 글로벌 엣지 CDN에서 지연 없이 서빙합니다.
             </p>
-          </div>
-          <div class="pillar-proof">
-            <code>Infra Cost: $0/mo</code> • CDN 캐싱과 브라우저 인메모리 연산 극대화
+            <div class="pillar-proof">
+              <code>Infra Cost: $0/mo</code>
+              <span>정적 자산 캐싱 및 브라우저 인메모리 연산</span>
+            </div>
           </div>
         </article>
 
-        <!-- Pillar 2 -->
-        <article class="pillar-panel">
-          <div>
-            <div class="pillar-num">PILLAR 02</div>
-            <h3 class="pillar-heading">다계층 퀀트 인텔리전스</h3>
+        <article class="pillar-row">
+          <span class="pillar-num">02</span>
+          <div class="pillar-content">
+            <h3 class="pillar-heading">다계층 분석 엔진의 클라이언트 내재화</h3>
             <p class="pillar-text">
-              단순 주가 조회를 넘어 <strong>4-Layer 분석(EquiSense)</strong>과 <strong>눌림목/트레일링스탑 백테스팅(Buy the Dip)</strong> 등 복합 전략 엔진을 클라이언트 사이드에 탑재했습니다.
+              단순 시세 조회를 넘어 <strong>4-Layer 주식 진단(EquiSense)</strong>과 <strong>눌림목 · 트레일링 스탑 백테스팅(Buy the Dip)</strong>을 브라우저 안에서 직접 실행합니다.
             </p>
-          </div>
-          <div class="pillar-proof">
-            <code>Chart.js + D3.js Engine</code> • 실시간 KPI &amp; 수급 시그널 추출
+            <div class="pillar-proof">
+              <code>Chart.js · D3.js · Canvas</code>
+              <span>실시간 KPI 및 전략 시그널 추출</span>
+            </div>
           </div>
         </article>
 
-        <!-- Pillar 3 -->
-        <article class="pillar-panel">
-          <div>
-            <div class="pillar-num">PILLAR 03</div>
-            <h3 class="pillar-heading">에이전틱 시너지 (Agent-Ready)</h3>
+        <article class="pillar-row">
+          <span class="pillar-num">03</span>
+          <div class="pillar-content">
+            <h3 class="pillar-heading">에이전트 친화적(Agent-Ready) 설계</h3>
             <p class="pillar-text">
-              인간 사용자를 위한 웹 UI뿐만 아니라, <strong>Claude Code 및 Antigravity(AGY)</strong> 코딩 에이전트가 바로 장착할 수 있는 스킬 번들(SkillBoard)을 배포하는 허브 역할을 수행합니다.
+              사람이 쓰는 웹 UI에 그치지 않고, <strong>Claude Code와 Antigravity</strong> 에이전트가 바로 장착해 쓰는 스킬 번들(SkillBoard)까지 함께 배포합니다.
             </p>
-          </div>
-          <div class="pillar-proof">
-            <code>SKILL.md Bundles</code> • AI 에이전트용 프롬프트 및 도구 툴킷 제공
+            <div class="pillar-proof">
+              <code>SKILL.md Bundles</code>
+              <span>프롬프트 템플릿 및 도구 아카이브</span>
+            </div>
           </div>
         </article>
 
-        <!-- Pillar 4 -->
-        <article class="pillar-panel">
-          <div>
-            <div class="pillar-num">PILLAR 04</div>
-            <h3 class="pillar-heading">지식의 3D 네트워크 그래프화</h3>
+        <article class="pillar-row">
+          <span class="pillar-num">04</span>
+          <div class="pillar-content">
+            <h3 class="pillar-heading">지식의 네트워크 그래프화</h3>
             <p class="pillar-text">
-              단편적인 아티클을 옵시디언 스타일의 <strong>Vis.js 3D 지식 그래프(Thoughts)</strong>로 시각화하여 생각의 맥락과 기술 노드를 유기적으로 연결합니다.
+              단편적인 글을 <strong>Vis.js 3D 지식 그래프(Thoughts)</strong>로 시각화해 아이디어·아티클·프로덕트가 서로 연결되는 하나의 사고 체계를 만듭니다.
             </p>
-          </div>
-          <div class="pillar-proof">
-            <code>Vis.js Graph Sync</code> • 브런치 연재 글과 기술 아카이브의 노드 융합
+            <div class="pillar-proof">
+              <code>Vis.js Graph Sync</code>
+              <span>브런치 연재 글과 기술 노드의 유기적 연결</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SECTION III: ARCHITECTURAL COMPARISON -->
-    <section class="section-wrap" id="comparison">
-      <span class="section-tag">Comparative Paradigm</span>
-      <h2 class="section-title">전통적 모놀리스 vs Dr. Brooks 자율 생태계</h2>
-      <p class="section-description">
-        기존 금융/주식 포털의 폐쇄적 한계를 극복하고 현대 웹 표준 기술로 재해석한 차이점입니다.
-      </p>
-
-      <div class="comparison-split">
-        <div class="comp-column">
-          <div class="comp-head" style="color: var(--text-dim);">
-            <i class="fa-solid fa-server"></i>
-            <span>기존 상용 금융/포털 서비스</span>
-          </div>
-          <ul class="comp-items-list">
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--pulse-rose);">✕</span>
-              <div><strong>느린 초기 로딩:</strong> 광고 트래커 및 불필요한 스크립트로 인한 LCP 저하</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--pulse-rose);">✕</span>
-              <div><strong>폐쇄형 구조:</strong> 사용자가 백테스팅 조건이나 전략 매개변수를 직접 조정할 수 없음</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--pulse-rose);">✕</span>
-              <div><strong>AI 연동 단절:</strong> 최신 AI 코딩 에이전트 및 자동화 도구와 연동 불가</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--pulse-rose);">✕</span>
-              <div><strong>높은 유지비:</strong> 거대 백엔드 서버 인프라 비용 및 배포 병목</div>
-            </li>
-          </ul>
+    <!-- 04. COMPARISON TABLE -->
+    <section class="section-block" id="comparison">
+      <div class="section-head-row">
+        <span class="section-index">04</span>
+        <div class="section-head-content">
+          <span class="section-kicker">COMPARATIVE VIEW</span>
+          <h2 class="section-title">기존 상용 포털 vs Dr. Brooks 생태계</h2>
+          <p class="section-description">
+            전통적인 금융·정보 포털의 구조적 한계와 정적 마이크로 프론트엔드 아키텍처의 차이를 한눈에 정리했습니다.
+          </p>
         </div>
+      </div>
 
-        <div class="comp-column hero-comp">
-          <div class="comp-head" style="color: var(--cyber-cyan);">
-            <i class="fa-solid fa-bolt"></i>
-            <span>Dr. Brooks Services 생태계</span>
-          </div>
-          <ul class="comp-items-list">
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--aurora-emerald);">✓</span>
-              <div><strong>초경량 인터랙티브 UI:</strong> 엣지 CDN 정적 서빙 및 제로 런타임 딜레이</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--aurora-emerald);">✓</span>
-              <div><strong>인터랙티브 퀀트 랩:</strong> 브라우저 내 Chart.js/D3.js 실시간 시뮬레이션 및 차트 줌/팬</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--aurora-emerald);">✓</span>
-              <div><strong>에이전트 오케스트레이션:</strong> SkillBoard 허브를 통한 에이전트 스킬 생태계 직접 제공</div>
-            </li>
-            <li class="comp-item">
-              <span class="comp-icon" style="color: var(--aurora-emerald);">✓</span>
-              <div><strong>마이크로 프론트엔드:</strong> 13개 서비스 독립 배포로 장애 완벽 격리</div>
-            </li>
-          </ul>
-        </div>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>기존 상용 포털</th>
+              <th class="col-hero">Dr. Brooks Services</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-dim">로딩 속도</td>
+              <td class="col-legacy">광고 트래커와 무거운 스크립트로 초기 LCP 저하</td>
+              <td class="col-hero">엣지 CDN 정적 서빙으로 즉각 렌더링</td>
+            </tr>
+            <tr>
+              <td class="col-dim">분석 제어권</td>
+              <td class="col-legacy">고정된 지표만 열람, 전략 조건 조정 불가</td>
+              <td class="col-hero">브라우저 내 실시간 백테스팅·차트 줌/팬 제어</td>
+            </tr>
+            <tr>
+              <td class="col-dim">AI 워크플로우</td>
+              <td class="col-legacy">코딩 에이전트 및 자동화 도구와 연동 단절</td>
+              <td class="col-hero">SkillBoard로 에이전트 스킬 패키지 직접 연동</td>
+            </tr>
+            <tr>
+              <td class="col-dim">운영 · 안정성</td>
+              <td class="col-legacy">거대 백엔드 유지비와 모놀리스 배포 병목</td>
+              <td class="col-hero">13개 독립 정적 배포, 장애 완전 격리</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="closing-note" aria-label="다음 이동">
+      <div class="closing-copy">
+        <strong>13개의 프로덕트를 직접 둘러보세요.</strong>
+        <span>메인 아카이브에서 카테고리별로 필터링하거나 각 서비스를 바로 실행할 수 있습니다.</span>
+      </div>
+      <div class="closing-actions">
+        <a href="./" class="btn-closing primary">서비스 목록 보기 →</a>
+        <a href="https://drbrooks.pages.dev/" target="_blank" rel="noopener" class="btn-closing secondary">개인 포털 방문 ↗</a>
       </div>
     </section>
 
@@ -1498,9 +1846,9 @@
   <dialog id="serviceModal" aria-labelledby="modalHeading">
     <div class="modal-inner">
       <div class="modal-top-bar">
-        <span class="card-seq" id="modalSeqBadge">Money Report</span>
-        <button class="modal-close-btn" id="modalCloseBtn" aria-label="닫기">
-          <i class="fa-solid fa-xmark"></i>
+        <span class="card-seq" id="modalSeqBadge">SERVICE</span>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -1508,23 +1856,18 @@
       <div class="modal-tagline" id="modalTaglineText">서비스 슬로건</div>
       <p class="modal-desc" id="modalDescText">상세 설명</p>
 
-      <div class="modal-section-title">주요 혁신 포인트 &amp; 기능</div>
-      <ul class="modal-highlight-list" id="modalHighlightsList">
-        <!-- populated dynamically -->
-      </ul>
+      <div class="modal-section-title">KEY HIGHLIGHTS · 주요 기능</div>
+      <ul class="modal-highlight-list" id="modalHighlightsList"></ul>
 
-      <div class="modal-section-title">핵심 기술 스택</div>
-      <div class="card-pills-row" id="modalTechStackRow">
-        <!-- populated dynamically -->
-      </div>
+      <div class="modal-section-title">TECH STACK · 기술 스택</div>
+      <div class="card-pills-row" id="modalTechStackRow"></div>
 
       <div class="modal-actions">
-        <button class="btn-modal-copy" id="modalCopyBtn">
-          <i class="fa-solid fa-copy"></i> URL 복사
+        <button class="btn-modal-copy" id="modalCopyBtn" type="button">
+          <i class="fa-solid fa-copy" aria-hidden="true"></i> URL 복사
         </button>
         <a href="#" target="_blank" rel="noopener" class="btn-modal-primary" id="modalDirectLaunchBtn">
-          <span>사이트 바로 방문</span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>사이트 방문 ↗</span>
         </a>
       </div>
     </div>
@@ -1533,12 +1876,15 @@
   <!-- Toast Container -->
   <div class="toast-region" id="toastRegion"></div>
 
-  <!-- Application Footer -->
+  <!-- Minimal Editorial Footer -->
   <footer class="app-footer">
-    <div class="footer-meta">
-      DR. BROOKS SERVICES ARCHITECTURAL REPORT • 2026 PRODUCTION EDITION
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Dr. Brooks Kim. All rights reserved.</p>
+      <button id="backToTopBtn" class="btn-back-to-top" type="button" title="맨 위로 이동">
+        <span>Top</span>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      </button>
     </div>
-    <p>Powered by 3D Chrono-Spatial Chain Engine, Modern Web Standards &amp; Antigravity Agent Platform.</p>
   </footer>
 
   <!-- SCRIPT: 3D CHRONO-SPATIAL CHAIN & ORBIT ENGINE (ULTRA-SLOW & WHEEL-ISOLATED) -->
@@ -2818,6 +3164,10 @@
         document.getElementById('hudTagline').textContent = hoveredNode.tagline;
         document.getElementById('hudDesc').textContent = hoveredNode.description;
         document.getElementById('hudTech').textContent = hoveredNode.tech[0] || "Edge Deployment";
+        const inspDetail = document.getElementById('inspectorDetailBtn');
+        const inspLaunch = document.getElementById('inspectorLaunchBtn');
+        if (inspDetail) inspDetail.dataset.activeId = hoveredNode.id;
+        if (inspLaunch && hoveredNode.url) inspLaunch.href = hoveredNode.url;
       } else {
         calloutAnimProgress = Math.max(0.0, calloutAnimProgress - 0.048);
         hudTooltip.classList.remove('active');
@@ -2825,7 +3175,7 @@
       }
 
       // 12. Draw Sci-Fi Callout Leader Line with Growth and Reverse Retraction Interpolation
-      if (activeCalloutGeom && calloutAnimProgress > 0.01) {
+      if (false && activeCalloutGeom && calloutAnimProgress > 0.01) {
         ctx.save();
         ctx.strokeStyle = activeCalloutGeom.color;
         ctx.shadowColor = activeCalloutGeom.color;
@@ -2948,7 +3298,7 @@
 
       if (filtered.length === 0) {
         gridContainer.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 64px 20px; background: rgba(11, 16, 29, 0.6); border-radius: var(--radius-lg); border: 1px dashed var(--border-glass);">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 64px 20px; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border);">
             <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; color: var(--text-dim); margin-bottom: 16px;"></i>
             <h3 style="font-size: 1.2rem; margin-bottom: 8px; color: var(--text-pure);">일치하는 서비스가 없습니다</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem;">검색어를 변경하거나 다른 필터를 선택해보세요.</p>
@@ -2957,40 +3307,31 @@
         return;
       }
 
-      gridContainer.innerHTML = filtered.map(item => `
+      gridContainer.innerHTML = filtered.map(item => {
+        const num = String(item.id).padStart(2, '0');
+        const techHTML = item.tech.map(t => `<span>${t}</span>`).join('<span class="card-meta-sep" aria-hidden="true">·</span>');
+        return `
         <article class="matrix-card" style="--card-accent: ${item.accent};" data-id="${item.id}">
-          <div>
+          <div class="matrix-num" aria-hidden="true">${num}</div>
+          <div class="matrix-body">
             <div class="card-head">
-              <span class="card-seq">${item.seq}</span>
-              <span class="card-domain-badge">${item.domain}</span>
-            </div>
-
-            <div class="card-title-group">
               <h3 class="card-main-title">${item.title}</h3>
-              <div class="card-tagline">${item.tagline}</div>
+              <div class="card-foot-actions">
+                <a href="${item.url}" target="_blank" rel="noopener" class="btn-launch-site" onclick="event.stopPropagation();">방문 ↗</a>
+                <button class="btn-detail-trigger" data-detail="${item.id}" type="button">상세 스펙 →</button>
+              </div>
             </div>
-
+            <div class="card-tagline">${item.tagline}</div>
             <p class="card-body-desc">${item.description}</p>
-          </div>
-
-          <div>
-            <div class="card-pills-row">
-              ${item.tech.map(t => `<span class="tech-chip">${t}</span>`).join('')}
-            </div>
-
-            <div class="card-foot-actions">
-              <a href="${item.url}" target="_blank" rel="noopener" class="btn-launch-site" onclick="event.stopPropagation();">
-                <span>방문하기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
-              </a>
-              <button class="btn-detail-trigger" data-detail="${item.id}">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>상세 스펙</span>
-              </button>
+            <div class="card-meta-line">
+              <span class="card-meta-dot" aria-hidden="true"></span>
+              <span>${item.domain}</span>
+              <span class="card-meta-sep" aria-hidden="true">/</span>
+              ${techHTML}
             </div>
           </div>
-        </article>
-      `).join('');
+        </article>`;
+      }).join('');
 
       // Attach Card Click & Modal Triggers
       document.querySelectorAll('.matrix-card').forEach(card => {
@@ -3116,6 +3457,67 @@
         localStorage.setItem('drbrooks-services-theme', next);
         updateLabel(next);
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Hosting Distribution Bar (computed live from RAW_SERVICES)
+      const liveServices = (typeof RAW_SERVICES !== 'undefined' ? RAW_SERVICES : []).filter(s => !s.isFuture);
+      const counts = { gh: 0, cf: 0, vc: 0 };
+      liveServices.forEach(s => {
+        const d = (s.domain || s.url || '').toLowerCase();
+        if (d.includes('pages.dev')) counts.cf++;
+        else if (d.includes('vercel.app')) counts.vc++;
+        else counts.gh++;
+      });
+      const total = liveServices.length || 1;
+      const bar = document.getElementById('hostingBar');
+      const legend = document.getElementById('hostingLegend');
+      if (bar && legend) {
+        const items = [
+          { key: 'gh', label: 'GitHub Pages', count: counts.gh },
+          { key: 'cf', label: 'Cloudflare Pages', count: counts.cf },
+          { key: 'vc', label: 'Vercel', count: counts.vc }
+        ].filter(i => i.count > 0);
+        bar.innerHTML = items.map(i =>
+          `<div class="hosting-seg ${i.key}" style="width: ${(i.count / total * 100).toFixed(1)}%" title="${i.label}: ${i.count}개"></div>`
+        ).join('');
+        legend.innerHTML = items.map(i =>
+          `<span class="hosting-item"><span class="hosting-swatch ${i.key}" aria-hidden="true"></span>${i.label} <strong>${i.count}</strong></span>`
+        ).join('');
+      }
+
+      // Docked Inspector "상세 스펙 →" button
+      const inspDetail = document.getElementById('inspectorDetailBtn');
+      if (inspDetail) {
+        inspDetail.dataset.activeId = '13';
+        inspDetail.addEventListener('click', () => {
+          const id = parseInt(inspDetail.dataset.activeId || '13', 10);
+          if (typeof openServiceModal === 'function') openServiceModal(id);
+        });
+      }
+
+      // Scroll-spy for sticky top navigation
+      const navLinks = Array.from(document.querySelectorAll('#topNavMenu .nav-link'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(sec => observer.observe(sec));
+      }
+
+      // Back to Top
+      const topBtn = document.getElementById('backToTopBtn');
+      if (topBtn) {
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
     })();
   </script>
 </body>
