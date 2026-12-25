@@ -380,6 +380,7 @@
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
   const emptyResetBtn = document.getElementById('emptyResetBtn');
   const backToTopBtn = document.getElementById('backToTopBtn');
+  const statAllBtn = document.getElementById('statAllBtn');
 
   // Modal Elements
   const serviceDetailModal = document.getElementById('serviceDetailModal');
@@ -435,16 +436,25 @@
     
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('drbrooks-services-theme', nextTheme);
+    updateThemeAriaLabel(nextTheme);
     showToast(
       `테마가 ${nextTheme === 'dark' ? '다크 모드' : '라이트 모드'}로 변경되었습니다.`,
       nextTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'
     );
   }
 
+  function updateThemeAriaLabel(theme) {
+    if (!themeToggleBtn) return;
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'
+    );
+  }
+
   // --- 6. Data Loading ---
   async function loadServicesData() {
     try {
-      const response = await fetch('services.json?v=20260917_01');
+      const response = await fetch('services.json?v=20261225_01');
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
@@ -463,7 +473,13 @@
   function setupEventListeners() {
     // Theme Toggle
     if (themeToggleBtn) {
+      updateThemeAriaLabel(document.documentElement.getAttribute('data-theme') || 'light');
       themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+
+    // Stat "13" click resets filter
+    if (statAllBtn) {
+      statAllBtn.addEventListener('click', resetAllFilters);
     }
 
     // Global Keyboard Shortcuts
@@ -627,108 +643,91 @@
     attachCardEvents();
   }
 
-  // --- 10. Card Templates ---
+  // --- 10. Editorial Index Row & Flat Card Templates ---
   function createTimelineCardHTML(service) {
     const orderStr = String(service.order).padStart(2, '0');
+    const stackHTML = service.techStack
+      .map(t => `<span class="tech-tag">${t}</span>`)
+      .join('<span class="index-meta-sep" aria-hidden="true">·</span>');
+
     return `
-      <div class="timeline-item" data-id="${service.id}">
-        <div class="timeline-node">${orderStr}</div>
-        <div class="showcase-card" style="--card-color: ${service.themeColor}; --card-gradient: ${service.gradient};">
-          <div class="card-header">
-            <div class="card-identity">
-              <div class="card-icon-box" style="background: ${service.gradient};">
-                <i class="${service.icon}"></i>
-              </div>
-              <div class="card-title-meta">
-                <span class="card-seq-badge">${service.categoryLabel}</span>
-                <h3 class="card-title">${service.title}</h3>
-                <span class="card-tagline">${service.tagline}</span>
-              </div>
+      <article class="index-row" data-id="${service.id}" style="--service-color: ${service.themeColor};">
+        <div class="index-num" aria-hidden="true">${orderStr}</div>
+        <div class="index-body">
+          <div class="index-header">
+            <h3 class="index-title">${service.title}</h3>
+            <div class="index-actions">
+              <a href="${service.url}" target="_blank" rel="noopener" class="editorial-badge editorial-badge-primary">
+                <span>사이트 방문 ↗</span>
+              </a>
+              <button class="editorial-badge" data-action="detail" data-id="${service.id}" type="button">
+                <span>상세보기 →</span>
+              </button>
+              <button class="editorial-badge editorial-badge-icon" data-action="copy" data-url="${service.url}" title="링크 복사" aria-label="${service.title} 링크 복사" type="button">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              </button>
             </div>
-            <span class="card-cat-badge">#${orderStr}</span>
           </div>
-
-          <p class="card-desc">${service.description}</p>
-
-          <ul class="card-highlights">
-            ${service.highlights.map(h => `<li><i class="fa-solid fa-check"></i> <span>${h}</span></li>`).join('')}
-          </ul>
-
-          <div class="card-tech-stack">
-            ${service.techStack.map(t => `<span class="tech-badge">${t}</span>`).join('')}
-          </div>
-
-          <div class="card-footer">
-            <a href="${service.url}" target="_blank" rel="noopener" class="btn-card-launch">
-              <span>사이트 방문</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-            <button class="btn-card-detail" data-action="detail" data-id="${service.id}" title="상세 정보">
-              <i class="fa-solid fa-circle-info"></i>
-            </button>
-            <button class="btn-card-detail" data-action="copy" data-url="${service.url}" title="링크 복사">
-              <i class="fa-solid fa-copy"></i>
-            </button>
+          <p class="index-tagline">${service.tagline}</p>
+          <p class="index-desc">${service.description}</p>
+          <div class="index-meta">
+            <span class="index-category">
+              <span class="index-category-dot" aria-hidden="true"></span>
+              ${service.categoryLabel}
+            </span>
+            <span class="index-meta-sep" aria-hidden="true">/</span>
+            ${stackHTML}
           </div>
         </div>
-      </div>
+      </article>
     `;
   }
 
   function createGridCardHTML(service) {
     const orderStr = String(service.order).padStart(2, '0');
+    const stackHTML = service.techStack
+      .slice(0, 3)
+      .map(t => `<span class="tech-tag">${t}</span>`)
+      .join('<span class="index-meta-sep" aria-hidden="true">·</span>');
+
     return `
-      <div class="showcase-card" style="--card-color: ${service.themeColor}; --card-gradient: ${service.gradient};" data-id="${service.id}">
-        <div class="card-header">
-          <div class="card-identity">
-            <div class="card-icon-box" style="background: ${service.gradient};">
-              <i class="${service.icon}"></i>
-            </div>
-            <div class="card-title-meta">
-              <span class="card-seq-badge">${service.categoryLabel}</span>
-              <h3 class="card-title">${service.title}</h3>
-            </div>
-          </div>
-          <span class="card-cat-badge">#${orderStr}</span>
+      <article class="editorial-card" data-id="${service.id}" style="--service-color: ${service.themeColor};">
+        <div class="editorial-card-top">
+          <span class="index-category">
+            <span class="index-category-dot" aria-hidden="true"></span>
+            ${service.categoryLabel}
+          </span>
+          <span class="editorial-card-num">${orderStr}</span>
         </div>
-
-        <span class="card-tagline">${service.tagline}</span>
-        <p class="card-desc">${service.description}</p>
-
-        <ul class="card-highlights">
-          ${service.highlights.map(h => `<li><i class="fa-solid fa-check"></i> <span>${h}</span></li>`).join('')}
-        </ul>
-
-        <div class="card-tech-stack">
-          ${service.techStack.map(t => `<span class="tech-badge">${t}</span>`).join('')}
+        <h3 class="editorial-card-title">${service.title}</h3>
+        <p class="editorial-card-tagline">${service.tagline}</p>
+        <p class="editorial-card-desc">${service.description}</p>
+        <div class="editorial-card-stack">
+          ${stackHTML}
         </div>
-
-        <div class="card-footer">
-          <a href="${service.url}" target="_blank" rel="noopener" class="btn-card-launch">
-            <span>사이트 방문</span>
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <div class="editorial-card-footer">
+          <a href="${service.url}" target="_blank" rel="noopener" class="editorial-badge editorial-badge-primary">
+            <span>사이트 방문 ↗</span>
           </a>
-          <button class="btn-card-detail" data-action="detail" data-id="${service.id}" title="상세 정보">
-            <i class="fa-solid fa-circle-info"></i>
+          <button class="editorial-badge" data-action="detail" data-id="${service.id}" type="button">
+            <span>상세보기 →</span>
           </button>
-          <button class="btn-card-detail" data-action="copy" data-url="${service.url}" title="링크 복사">
-            <i class="fa-solid fa-copy"></i>
+          <button class="editorial-badge editorial-badge-icon" data-action="copy" data-url="${service.url}" title="링크 복사" aria-label="${service.title} 링크 복사" type="button">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
           </button>
         </div>
-      </div>
+      </article>
     `;
   }
 
   // --- 11. Interactive Card Actions ---
   function attachCardEvents() {
-    document.querySelectorAll('.showcase-card').forEach((card) => {
-      card.addEventListener('click', (e) => {
+    document.querySelectorAll('.index-row, .editorial-card').forEach((item) => {
+      item.addEventListener('click', (e) => {
         if (e.target.closest('a') || e.target.closest('button')) return;
-        const isAlreadySelected = card.classList.contains('is-selected');
-        document.querySelectorAll('.showcase-card').forEach(c => c.classList.remove('is-selected'));
-        if (!isAlreadySelected) {
-          card.classList.add('is-selected');
-        }
+        const id = parseInt(item.dataset.id, 10);
+        const service = allServices.find(s => s.id === id);
+        if (service) openModal(service);
       });
     });
 
@@ -754,7 +753,8 @@
   function openModal(service) {
     currentModalService = service;
 
-    if (modalCategoryBadge) modalCategoryBadge.textContent = service.categoryLabel;
+    const orderStr = String(service.order).padStart(2, '0');
+    if (modalCategoryBadge) modalCategoryBadge.textContent = `#${orderStr} · ${service.categoryLabel}`;
     if (modalIconWrap) modalIconWrap.style.background = service.gradient;
     if (modalIcon) modalIcon.className = service.icon;
     if (modalTitle) modalTitle.textContent = service.title;
