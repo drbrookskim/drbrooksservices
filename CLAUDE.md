@@ -15,7 +15,7 @@
 - 참고 (개인 포털 루트): [https://drbrooks.pages.dev/](https://drbrooks.pages.dev/) — `drbrooks` 프로젝트로 직접 배포 시 루트 포털을 덮어쓰므로 주의
 
 **디자인 & 기술 스펙:**
-- Typography: 영문 `Inter`, 한글 `Noto Sans KR`, 고정폭 `JetBrains Mono`
+- Typography: **페이퍼로지(Paperlogy)** 단일 폰트 통일 (400/500/600/700/800)
 - Theme: **Warm Paper / Carbon Dark 에디토리얼 2컬럼 UX** (라이트 모드: `#fafaf8` Warm Paper, 다크 모드: `#0c0c0e` Carbon Dark, 1px 헤어라인 디바이더, `#1d4ed8` / `#60a5fa` 포인트)
 - Layout: 비대칭 2컬럼(좌측 스티키 사이드바: 아이덴티티·2×2 지표·카테고리 필터·리스트/그리드 토글 / 우측 인덱스 리스트 및 2컬럼 플랫 그리드)
 - Order: 14번 CoBTS (BeanVoyage)부터 1번 환율 NOW까지 역순(최신순 내림차순) 정렬

@@ -481,7 +481,7 @@
   // --- 6. Data Loading ---
   async function loadServicesData() {
     try {
-      const response = await fetch('services.json?v=20261226_01');
+      const response = await fetch('services.json?v=20261226_02');
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
