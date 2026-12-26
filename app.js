@@ -70,8 +70,8 @@
       "tagline": "산업 핵심 시그널 & 밸류체인 심층 분석 리포트 아카이브",
       "taglineEn": "Industry Signal & Value-Chain Deep Analysis Report Archive",
       "description": "거시경제, 산업 밸류체인, 핵심 투자 시그널을 심층 분석한 리포트를 HTML 형식으로 발행·관리하며 GitHub 동기화 및 즉각적인 열람을 제공하는 아카이브입니다.",
-      "url": "https://drbrooks-moneyreport.pages.dev/",
-      "domain": "drbrooks-moneyreport.pages.dev",
+      "url": "https://drbrookskim.github.io/moneyreport/",
+      "domain": "drbrookskim.github.io",
       "category": "market",
       "categoryLabel": "산업 리포트 아카이브",
       "categoryEn": "Signal Intelligence",
@@ -481,7 +481,7 @@
   // --- 6. Data Loading ---
   async function loadServicesData() {
     try {
-      const response = await fetch('services.json?v=20261226_02');
+      const response = await fetch('services.json?v=20261226_03');
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
